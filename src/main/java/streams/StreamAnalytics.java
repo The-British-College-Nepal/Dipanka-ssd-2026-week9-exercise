@@ -9,8 +9,9 @@ import java.util.stream.Stream;
 public class StreamAnalytics {
 
     public List<Student> getHighScoringStudents(List<Student> students) {
-        // TODO (Issue #1): Use students.stream().filter(s -> s.getGrade() > StreamConfig.GRADE_THRESHOLD)...
-        return Collections.emptyList();
+        return students.stream()
+                .filter(s -> s.getGrade() > StreamConfig.GRADE_THRESHOLD)
+                .collect(Collectors.toList());
     }
 
     public List<String> getUpperCaseSortedNames(List<Student> students) {
